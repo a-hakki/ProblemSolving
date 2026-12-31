@@ -26,15 +26,31 @@
 function productExceptSelf(nums: number[]): number[] {
     const result: number[] = [];
 
-    result[0] = 1;
-    for (let i = 1; i < nums.length - 1; i++)
-    {
-        const left = result[i - 1];
-        const right = result[i + 1];
-        result[i] = left * right;
+    result.push(1);
+    let left: number = 1;
+    let right: number = 1;
+    for (let i = 1; i < nums.length; i++) {
+        if (i < nums.length - 1) {
+            left = left * nums[i - 1];
+            right = nums[i + 1];
+            result.push(left * right);
+        }
+        else {
+            left = left * nums[i - 1];
+            result.push(left);
+        }
     }
-    result [nums.length - 1] = 
-    for( let i = )
+
+    for (let i = nums.length - 1; i > 0; i--) {
+        if (i > 0) {
+            right = right * nums[i + 1];
+            result[i] = right * result[i];
+        }
+        else {
+            right = right * nums[i + 1];
+            result[i] = right;
+        }
+    }
     return result;
 }
 
